@@ -1,17 +1,31 @@
 {
   "expo": {
-    "name": "like-bike-rn",
-    "slug": "like-bike-rn",
+    "name": "LikeBike",
+    "slug": "LikeBike",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "likebikern",
+    "scheme": "likebike",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/fc4f6d27-2f32-4b7c-bc1d-bbb14410fab0"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hyeon81.likebike",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "앱에서 사진을 선택하거나 공유하기 위해 사진 라이브러리에 접근합니다.",
+        "NSCameraUsageDescription": "앱에서 사진을 찍기 위해 카메라에 접근합니다.",
+        "NSLocationWhenInUseUsageDescription": "앱 사용 중 위치 정보를 사용합니다.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.hyeon81.likebike",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -19,7 +33,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "static",
@@ -38,11 +59,25 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "앱에서 사진을 선택하거나 공유하기 위해 사진 라이브러리에 접근합니다.",
+          "cameraPermission": "앱에서 사진을 찍기 위해 카메라에 접근합니다."
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fc4f6d27-2f32-4b7c-bc1d-bbb14410fab0"
+      }
+    },
+    "owner": "hyeon81"
   }
 }
